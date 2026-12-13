@@ -13,6 +13,7 @@ a{color:inherit}
 .brand{font-size:1.12rem;font-weight:800;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
 nav{display:flex;gap:22px}
 nav a{font-size:.88rem;text-decoration:none;font-weight:600}
+.account-button{min-height:36px;padding:5px 11px;font-size:.82rem}
 main{max-width:960px;margin:auto;padding:0 16px 50px}
 .hero{min-height:420px;display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:center;padding:52px 0 38px}
 h1{font-size:clamp(2.8rem,6vw,4.25rem);line-height:.98;letter-spacing:-.055em;margin:0 0 22px;font-weight:800}
@@ -57,6 +58,16 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:700;
 .chat-window{display:none;position:absolute;right:0;bottom:58px;width:min(380px,calc(100vw - 32px));height:540px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 48px -16px rgba(10,31,68,.5);flex-direction:column}.chat-window.open{display:flex}.chat-window header{height:58px;background:#0a1f44;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--cta);display:grid;place-items:center;font-weight:800}.chat-window header div:nth-child(2){display:flex;flex-direction:column;flex:1}.chat-window header small{color:#c3cfe0}.chat-window header button{background:none;border:0;color:#fff;font-size:1.4rem}
 .messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.message{max-width:88%;padding:9px 11px;border-radius:11px;font-size:.88rem}.message.bot{background:var(--bg);border:1px solid var(--line);align-self:flex-start}.message.user{background:var(--blue-soft);align-self:flex-end}.chips{display:flex;gap:5px;padding:0 10px 8px;overflow-x:auto}.chips button{font-size:.72rem;white-space:nowrap;padding:5px 8px;min-height:32px;border-radius:99px}
 .chat-window form{display:flex;gap:7px;border-top:1px solid var(--line);padding:9px}.chat-window form input{margin:0}.chat-window form button{min-height:44px}
+.account-dialog{width:min(440px,calc(100vw - 28px));border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(10,31,68,.25)}
+.account-dialog::backdrop{background:rgba(10,31,68,.48)}
+.dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dialog-heading h2{margin:0 0 3px}.dialog-heading .sub{margin-bottom:10px}
+.dialog-close{min-width:40px;padding:3px 10px;font-size:1.2rem}
+.account-dialog form label{margin:10px 0}
+.account-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.account-message{min-height:1.3em;font-size:.88rem;color:var(--green)}
+.account-message.error{color:var(--red)}
+.account-dialog [hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 15px;border-radius:8px;display:none}
 @media(max-width:760px){
   .nav-inner{overflow-x:auto}.nav-inner nav{gap:14px;padding-left:18px}.brand{white-space:nowrap}.nav-inner nav a:nth-child(n+5){display:none}
@@ -66,7 +77,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:700;
   .stat-grid{grid-template-columns:repeat(2,1fr)}.tiers{grid-template-columns:1fr 1fr}
 }
 @media(max-width:480px){
-  main{padding-left:12px;padding-right:12px}.nav-inner{padding:0 12px}nav a{font-size:.82rem}.hero{padding-top:28px}.hero-copy>p{font-size:1rem}.cta{flex-direction:column}.cta .btn{width:100%}
+  main{padding-left:12px;padding-right:12px}.nav-inner{padding:0 12px}nav a{font-size:.82rem}.account-button{flex:none}.hero{padding-top:28px}.hero-copy>p{font-size:1rem}.cta{flex-direction:column}.cta .btn{width:100%}
   .panel{padding:15px}.form-grid.three,.form-grid.two,.form-grid.invoice,.refer-row{grid-template-columns:1fr}.stat-grid,.forecast-stats{grid-template-columns:1fr 1fr}.tiers{grid-template-columns:1fr}
   h1{font-size:2.55rem}.card-head span{display:none}.chat{right:12px;bottom:12px}
 }

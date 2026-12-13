@@ -21,6 +21,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#refer">Refer</a>
         <a href="#faq">FAQ</a>
+        <button class="btn outline account-button" id="accountButton" type="button">Account</button>
       </nav>
     </div>
   </header>
@@ -140,9 +141,9 @@
       </div>
       <div class="tiers">
         <article class="tier"><h3>Free</h3><div class="price">$0</div><p>Free forever</p><ul><li>Daily check-in and live stats</li><li>Pricing calculator</li><li>12-month cash forecast</li><li>What-if sliders</li></ul><a class="btn outline" href="#calculator">Start free</a></article>
-        <article class="tier"><h3>Pro</h3><div class="price"><span class="plan-price" data-month="$12" data-year="$120">$120</span><small class="plan-unit"> / year</small></div><p class="plan-note" data-month="About 40¢ a day" data-year="That's $10 a month, 2 months free">That's $10 a month, 2 months free</p><ul><li>Everything in Free</li><li>Unlimited history</li><li>Sales goals and tax set-aside</li><li>Saved scenarios</li></ul><a class="btn outline join" href="#">Join Pro</a></article>
-        <article class="tier featured"><span class="badge">Best value</span><h3>Growth</h3><div class="price"><span class="plan-price" data-month="$16" data-year="$160">$160</span><small class="plan-unit"> / year</small></div><p class="plan-note" data-month="About 53¢ a day" data-year="That's $13.33 a month, 2 months free">That's $13.33 a month, 2 months free</p><ul><li>Everything in Pro</li><li>Money-owed tracker with overdue alerts</li><li>PDF reports</li><li>Monthly cash health email</li><li>Up to 3 businesses</li></ul><a class="btn primary join" href="#">Join Growth</a></article>
-        <article class="tier"><h3>Business</h3><div class="price"><span class="plan-price" data-month="$34" data-year="$340">$340</span><small class="plan-unit"> / year</small></div><p class="plan-note" data-month="Switch to yearly and save" data-year="That's $28.33 a month, 2 months free">That's $28.33 a month, 2 months free</p><ul><li>Everything in Growth</li><li>Up to 10 businesses</li><li>Share with your accountant</li><li>Priority support</li></ul><a class="btn outline join" href="#">Join Business</a></article>
+        <article class="tier"><h3>Pro</h3><div class="price"><span class="plan-price" data-month="$12" data-year="$120">$120</span><small class="plan-unit"> / year</small></div><p class="plan-note" data-month="About 40¢ a day" data-year="That's $10 a month, 2 months free">That's $10 a month, 2 months free</p><ul><li>Everything in Free</li><li>Unlimited history</li><li>Sales goals and tax set-aside</li><li>Saved scenarios</li></ul><a class="btn outline join" data-plan="pro" href="#">Join Pro</a></article>
+        <article class="tier featured"><span class="badge">Best value</span><h3>Growth</h3><div class="price"><span class="plan-price" data-month="$16" data-year="$160">$160</span><small class="plan-unit"> / year</small></div><p class="plan-note" data-month="About 53¢ a day" data-year="That's $13.33 a month, 2 months free">That's $13.33 a month, 2 months free</p><ul><li>Everything in Pro</li><li>Money-owed tracker with overdue alerts</li><li>PDF reports</li><li>Monthly cash health email</li><li>Up to 3 businesses</li></ul><a class="btn primary join" data-plan="growth" href="#">Join Growth</a></article>
+        <article class="tier"><h3>Business</h3><div class="price"><span class="plan-price" data-month="$34" data-year="$340">$340</span><small class="plan-unit"> / year</small></div><p class="plan-note" data-month="Switch to yearly and save" data-year="That's $28.33 a month, 2 months free">That's $28.33 a month, 2 months free</p><ul><li>Everything in Growth</li><li>Up to 10 businesses</li><li>Share with your accountant</li><li>Priority support</li></ul><a class="btn outline join" data-plan="business" href="#">Join Business</a></article>
       </div>
     </section>
 
@@ -164,11 +165,35 @@
     <section class="panel" id="faq">
       <h2>Questions</h2>
       <details><summary>Is the calculator really free?</summary><p>Yes. Pricing, forecasting, and what-ifs are free with no sign-up.</p></details>
-      <details><summary>Do you store my numbers?</summary><p>No. Everything you type stays in your browser.</p></details>
+      <details><summary>Do you store my numbers?</summary><p>Your business numbers stay in your browser. If you create an account or pay, Supabase handles account details and Stripe handles payment details; this site never receives your card number.</p></details>
       <details><summary>Can I cancel anytime?</summary><p>Yes. Memberships are monthly and you can cancel whenever you like.</p></details>
       <details><summary>Is this financial advice?</summary><p>No. Results are estimates from the numbers you enter. Talk to an accountant for tax or legal decisions.</p></details>
     </section>
   </main>
+
+  <dialog class="account-dialog" id="accountDialog" aria-labelledby="accountTitle">
+    <div class="dialog-heading">
+      <div><h2 id="accountTitle">Your account</h2><p class="sub">Sign in or create an account to manage your membership.</p></div>
+      <button class="btn outline dialog-close" id="closeAccount" type="button" aria-label="Close account dialog">×</button>
+    </div>
+    <p id="accountMessage" class="account-message" role="status" aria-live="polite"></p>
+    <form id="accountForm">
+      <label>Email address<input id="accountEmail" type="email" autocomplete="email" required></label>
+      <label>Password<input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required></label>
+      <div class="account-actions">
+        <button class="btn primary" id="signInButton" type="submit">Sign in</button>
+        <button class="btn outline" id="signUpButton" type="button">Create account</button>
+      </div>
+    </form>
+    <div id="signedInPanel" hidden>
+      <p>Signed in as <strong id="signedInEmail"></strong></p>
+      <p id="membershipStatus" class="tip">Checking membership…</p>
+      <div class="account-actions">
+        <button class="btn primary" id="manageBilling" type="button" hidden>Manage billing</button>
+        <button class="btn outline" id="signOutButton" type="button">Sign out</button>
+      </div>
+    </div>
+  </dialog>
 
   <div class="chat">
     <section class="chat-window" id="chatWindow" aria-label="Chat with Penny">
@@ -182,6 +207,8 @@
     <button class="chat-button" id="openChat" aria-expanded="false">Ask Penny</button>
   </div>
   <div id="toast" role="status"></div>
+  <script src="supabase-config.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="accounts.js"></script>
 </body>
 </html>

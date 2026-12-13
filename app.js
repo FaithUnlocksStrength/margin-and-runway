@@ -133,9 +133,9 @@ function setBilling(yearly){
   document.querySelectorAll('.plan-unit').forEach(e=>e.textContent=yearly?' / year':' / month');
   document.querySelectorAll('.plan-note').forEach(e=>e.textContent=yearly?e.dataset.year:e.dataset.month);
   $('yearlyPlan').classList.toggle('active',yearly);$('monthlyPlan').classList.toggle('active',!yearly);
+  window.MR_BILLING_INTERVAL=yearly?'year':'month';
 }
 $('monthlyPlan').onclick=()=>setBilling(false);$('yearlyPlan').onclick=()=>setBilling(true);
-document.querySelectorAll('.join').forEach(a=>a.onclick=e=>{e.preventDefault();toast('Membership checkout opens soon.')});
 $('getRef').onclick=()=>{const name=($('refName').value.replace(/[^a-z]/gi,'').toUpperCase()||'FRIEND').slice(0,6),code=name+'-'+Math.random().toString(36).slice(2,6).toUpperCase();$('refOutput').textContent=`Your code is ${code}. Referral enrollment opens with memberships.`};
 
 // Chat
